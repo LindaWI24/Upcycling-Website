@@ -1,0 +1,22 @@
+# Allow all bots to crawl the website
+User-agent: *
+Allow: /
+
+# Disallow private or temporary pages if needed
+# Disallow: /admin/
+# Disallow: /private/
+
+# Crawl delay (optional)
+Crawl-delay: 1
+
+# Sitemap location (update with your domain)
+Sitemap: https://holzheuer.info/sitemap.xml
+
+# Specific rules for major search engines (optional)
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
