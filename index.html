@@ -1,0 +1,56 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Upcycling by Katja Holzheuer - Handgefertigte Kunstwerke aus upgecycelten Kaffeekapseln seit 2014. Einzigartiger Schmuck, Bilder, Deko und Engel-Dekorationen." />
+      <meta name="keywords" content="Katja Holzheuer, Upcycling, Langenau, Upcycling Schmuck, Kaffeekapseln, Handgemachter Schmuck, Kunstwerk, Deko, Engel Dekorationen, Nachhaltiger Schmuck, Handgefertigte Kunstwerke, Ketten, Ohrringe, Nachhaltige Mode, Upcycling Kunstwerk, Schmuck aus Kaffeekapseln, Kunsthandwerk Langenau" />
+      <meta name="author" content="Katja Holzheuer" />
+      <meta name="theme-color" content="#76BF70" />
+      
+      <!-- Open Graph / Facebook -->
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="" id="og-url" />
+      <meta property="og:title" content="Upcycling by Katja Holzheuer" />
+      <meta property="og:description" content="Handgefertigte Kunstwerke aus upgecycelten Kaffeekapseln seit 2014. Einzigartiger Schmuck, Bilder, Deko und Engel-Dekorationen." />
+      <meta property="og:image" content="" id="og-image" />
+      <meta property="og:image:width" content="125" />
+      <meta property="og:image:height" content="125" />
+      <meta property="og:site_name" content="Upcycling by Katja Holzheuer" />
+      <meta property="og:locale" content="de_DE" />
+      
+      <!-- Twitter -->
+      <meta property="twitter:card" content="summary_large_image" />
+      <meta property="twitter:url" content="" id="twitter-url" />
+      <meta property="twitter:title" content="Upcycling by Katja Holzheuer" />
+      <meta property="twitter:description" content="Handgefertigte Kunstwerke aus upgecycelten Kaffeekapseln. Schmuck, Bilder, Deko & Engel-Dekorationen." />
+      <meta property="twitter:image" content="" id="twitter-image" />
+      
+      <script>
+        // Dynamisch aktuelle Domain ermitteln
+        const protocol = window.location.protocol;
+        const host = window.location.host;
+        const baseUrl = protocol + '//' + host;
+        
+        document.getElementById('og-url').setAttribute('content', baseUrl);
+        document.getElementById('og-image').setAttribute('content', baseUrl + '/images/Logo_Logo_125x125_RGB.jpg');
+        document.getElementById('twitter-url').setAttribute('content', baseUrl);
+        document.getElementById('twitter-image').setAttribute('content', baseUrl + '/images/Logo_Logo_125x125_RGB.jpg');
+      </script>
+      
+      <!-- Favicon -->
+      <link rel="icon" type="image/png" href="/images/Logo_1_Logo_RGB-removebg-preview.png" />
+      <link rel="shortcut icon" href="/images/Logo_1_Logo_RGB-removebg-preview.png" />
+      <link rel="apple-touch-icon" href="/images/Logo_1_Logo_RGB-removebg-preview.png" />
+      
+      <title>Upcycling by Katja Holzheuer</title>
+      <style>html, body { margin: 0; } #root { min-height: 100vh; }</style>
+    </head>
+
+    <body>
+      <div id="root"></div>
+      <script type="module" src="/src/main.tsx"></script>
+    </body>
+  </html>
+  
