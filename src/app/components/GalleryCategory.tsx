@@ -1,108 +1,65 @@
 
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import {
+  galleryCategories,
+  galleryItems,
+  getGalleryItemSubcategory,
+  isInGalleryCategory,
+  sortGalleryItems,
+} from "../data/galleryData";
+import { GalleryGrid } from "./GalleryGrid";
+
+function shuffleItems<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
 
 export function GalleryCategory() {
   const { category } = useParams();
+  const normalizedCategory = category === "engel" ? "engel-baeume" : category;
+  const currentCategory = galleryCategories.find((item) => item.id === normalizedCategory);
+  const [activeSubcategory, setActiveSubcategory] = useState<string | null>(null);
+  const [mixedImages] = useState(() =>
+    shuffleItems(galleryItems.filter((item) => item.category === "bilder")),
+  );
+  const [mixedDekoItems] = useState(() =>
+    shuffleItems(galleryItems.filter((item) => isInGalleryCategory(item, "deko"))),
+  );
+  const [mixedAngelItems] = useState(() =>
+    shuffleItems(galleryItems.filter((item) => item.category === "engel-baeume")),
+  );
 
-  const categoryData: Record<string, { name: string; images: string[] }> = {
-    schmuck: {
-      name: "Schmuck",
-      images: [
-        "/images/Kette (1).jpg",
-        "/images/Kette (2).jpg",
-        "/images/Kette (3).jpg",
-        "/images/Ohrringe_Welle_orange.jpg",
-        "/images/Kette (4).jpg",
-        "/images/Kette (5).jpg",
-        "/images/Kugelreif.jpeg",
-        "/images/Ohrringe_Welle_lachs.jpg",
-        "/images/Kette (6).jpg",
-        "/images/Kette (7).jpg",
-        "/images/Ohrringe_Welle_türkis.jpg",
-        "/images/Kette (8).jpg",
-        "/images/Kettenanhänger.jpeg",
-        "/images/Kette (9).jpg",
-        "/images/Ohrringe_Welle_rostbraun.jpg",
-        "/images/Kette (10).jpg",
-        "/images/Kette (11).jpg",
-        "/images/Kette (12).jpg",
-        "/images/Kette (13).jpg",
-        "/images/Kette (14).jpg",
-      ],
-    },
-    bilder: {
-      name: "Bilder",
-      images: [
-        "/images/IMG_0450.JPEG",
-        "/images/IMG_0451.JPEG",
-        "/images/IMG_0449.JPEG",
-        "/images/IMG_0445.JPEG",
-        "/images/IMG_0443.JPEG",
-        "/images/IMG_0441.JPEG",
-        "/images/IMG_0439.JPEG",
-        "/images/IMG_0437.JPEG",
-        "/images/IMG_0435.JPEG",
-        "/images/IMG_0433.JPEG",
-        "/images/IMG_0428.JPEG",
-        "/images/IMG_0426.JPEG",
-        "/images/IMG_0424.JPEG",
-        "/images/IMG_0421.JPEG",
-        "/images/IMG_0417.JPEG",
-        "/images/IMG_0415.JPEG",
-        "/images/IMG_0453.JPEG",
-        "/images/IMG_0457.JPEG",
-      ],
-    },
-    deko: {
-      name: "Deko",
-      images: [
-        "/images/IMG_0455.JPEG",
-        "/images/Deko (1).jpg",
-        "/images/IMG_0456.JPEG",
-        "/images/Deko (2).jpg",
-        "/images/IMG_0459.JPEG",
-        "/images/Deko (3).jpg",
-        "/images/IMG_0461.JPEG",
-        "/images/Deko (4).jpg",
-        "/images/IMG_0463.JPEG",
-        "/images/Deko (5).jpg",
-        "/images/Deko (6).jpg",
-        "/images/Deko (7).jpg",
-        "/images/Deko (8).jpg",
-        "/images/Deko (9).jpg",
-        "/images/Deko (10).jpg",
-      ],
-    },
-    engel: {
-      name: "Engel",
-      images: [
-        "/images/Engel (1).JPEG",
-        "/images/Engel Fliegend (1).JPEG",
-        "/images/Engel (2).JPEG",
-        "/images/Engel (3).JPEG",
-        "/images/Engel Fliegend (2).JPEG",
-        "/images/Engel (4).JPEG",
-        "/images/Engel Fliegend (3).JPEG",
-        "/images/Engel (5).JPEG",
-        "/images/Engel Fliegend (4).JPEG",
-        "/images/Engel (6).JPEG",
-        "/images/Engel Fliegend (5).JPEG",
-        "/images/Engel Fliegend (6).JPEG",
-        
-      ],
-    },
-  };
+  useEffect(() => {
+    setActiveSubcategory(null);
+  }, [normalizedCategory]);
 
-  const currentCategory = category ? categoryData[category] : null;
-
-  // Bilder die gedreht werden sollen (pro Kategorie, mit Rotationsgrad)
-  const rotationsByCategory: Record<string, Record<number, number>> = {
-    schmuck: { 0: 90, 1: 270, 2: 90, 4: 90, 5: 270, 8: 90, 17: 90, 18: 90, 19: 90 },
-    bilder: {},
-    deko: { 1: 90, 3: 90, 5: 90, 7: 90 },
-    engel: {},
-  };
+  const categoryItems = currentCategory
+    ? currentCategory.id === "bilder"
+      ? mixedImages
+      : currentCategory.id === "deko"
+        ? mixedDekoItems
+        : currentCategory.id === "engel-baeume"
+          ? mixedAngelItems
+        : galleryItems.filter((item) => isInGalleryCategory(item, currentCategory.id))
+    : [];
+  const subcategories = currentCategory
+    ? Array.from(
+        new Set(categoryItems.map((item) => getGalleryItemSubcategory(item, currentCategory.id))),
+      )
+    : [];
+  const visibleItems = activeSubcategory
+    ? sortGalleryItems(categoryItems.filter(
+        (item) =>
+          currentCategory &&
+          getGalleryItemSubcategory(item, currentCategory.id) === activeSubcategory,
+      ))
+    : categoryItems;
 
   if (!currentCategory) {
     return (
@@ -132,51 +89,64 @@ export function GalleryCategory() {
             <ArrowLeft className="w-5 h-5" />
             Zurück
           </Link>
-          <h1 className="text-3xl md:text-4xl text-white">
+          <h1 className="text-2xl text-white sm:text-3xl md:text-4xl">
             {currentCategory.name}
           </h1>
+          <p className="mt-2 text-sm text-white/85 sm:text-base">{currentCategory.description}</p>
         </div>
       </section>
 
-      {/* Gallery Grid */}
-      <section className="py-16 bg-white">
+      <section className="bg-white py-8 sm:py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentCategory.images.map((image, index) => (
-              <div
-                key={index}
-                className="group relative aspect-square overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-500"
-              >
-                <img
-                  src={image}
-                  alt={`${currentCategory.name} Werk ${index + 1}`}
-                  style={rotationsByCategory[category!]?.[index] ? { transform: `rotate(${rotationsByCategory[category!]?.[index]}deg)` } : {}}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
-                  <p className="text-white p-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    {currentCategory.name} #{index + 1}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          {subcategories.length > 1 && (
+            <div className="mb-5 flex flex-wrap gap-2 sm:mb-7" role="group" aria-label={`${currentCategory.name} nach Unterthema filtern`}>
+              {["Alle", ...subcategories].map((subcategory) => {
+                const isAll = subcategory === "Alle";
+                const selected = isAll ? !activeSubcategory : activeSubcategory === subcategory;
+                return (
+                  <button
+                    key={subcategory}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveSubcategory(isAll ? null : subcategory)}
+                    className={`rounded-full border px-3 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
+                      selected
+                        ? "border-primary bg-primary text-white"
+                        : "border-border bg-white text-foreground hover:border-primary"
+                    }`}
+                  >
+                    {subcategory}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {visibleItems.length > 0 ? (
+            <GalleryGrid items={visibleItems} category={currentCategory.id} />
+          ) : (
+            <div className="rounded-xl bg-muted px-6 py-12 text-center">
+              <h2 className="text-xl text-foreground">Noch keine Bilder in diesem Thema</h2>
+              <p className="mt-2 text-muted-foreground">
+                Neue Schlüsselanhänger ergänzen wir, sobald passende Fotos vorliegen.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Info Section */}
-      <section className="py-16 bg-muted">
+      <section className="bg-muted py-10 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl mb-6 text-foreground">
+          <h2 className="mb-4 text-2xl text-foreground sm:mb-6 sm:text-3xl">
             Interessiert an einem Stück?
           </h2>
-          <p className="text-lg text-muted-foreground mb-8">
+          <p className="mb-6 text-base text-muted-foreground sm:mb-8 sm:text-lg">
             Alle unsere Werke sind handgefertigt und einzigartig. Kontaktieren Sie uns
             gerne für weitere Informationen oder individuelle Anfragen.
           </p>
           <Link
             to="/kontakt"
-            className="inline-block px-8 py-4 bg-primary text-white rounded-lg hover:bg-opacity-90 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-2xl"
+            className="inline-block rounded-lg bg-primary px-6 py-3 text-white shadow-lg transition-all duration-300 hover:bg-opacity-90 hover:scale-105 hover:shadow-2xl sm:px-8 sm:py-4"
           >
             Kontakt aufnehmen
           </Link>

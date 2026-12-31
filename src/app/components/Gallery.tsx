@@ -1,82 +1,103 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
+import {
+  galleryCategories,
+  galleryItems,
+  getGalleryItemSubcategory,
+  isInGalleryCategory,
+  sortGalleryItems,
+  type GalleryCategoryId,
+} from "../data/galleryData";
+import { GalleryGrid } from "./GalleryGrid";
+import { optimizedImageSource } from "../utils/optimizedImageSource";
+
+function shuffleItems<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
 
 export function Gallery() {
-  const categories = [
-    {
-      id: "schmuck",
-      name: "Schmuck",
-      description: "Einzigartige Ohrringe, Ketten und Armbänder aus Kaffeekapseln",
-      image: "/images/Kettenanhänger.jpeg",
-      count: 15,
-    },
-    {
-      id: "bilder",
-      name: "Bilder",
-      description: "Kunstvolle Wandbilder und Kunstwerke",
-      image: "/images/IMG_0450.JPEG",
-      count: 17,
-    },
-    {
-      id: "deko",
-      name: "Deko",
-      description: "Dekorative Objekte für Ihr Zuhause",
-      image: "/images/IMG_0459.JPEG",
-      count: 18,
-    },
-    {
-      id: "engel",
-      name: "Engel",
-      description: "Handgefertigte Engel-Dekorationen",
-      image: "/images/Engel (1).JPEG",
-      count: 10,
-    },
-  ];
+  const [activeCategory, setActiveCategory] = useState<GalleryCategoryId | "alle">("alle");
+  const [activeSubcategory, setActiveSubcategory] = useState<string | null>(null);
+  const [mixedItems] = useState(() => shuffleItems(galleryItems));
+
+  const subcategories = Array.from(
+    new Set(
+      mixedItems
+        .filter((item) => activeCategory === "alle" || isInGalleryCategory(item, activeCategory))
+        .map((item) =>
+          getGalleryItemSubcategory(item, activeCategory === "alle" ? undefined : activeCategory),
+        ),
+    ),
+  );
+  const filteredItems = mixedItems.filter(
+    (item) =>
+      (activeCategory === "alle" || isInGalleryCategory(item, activeCategory)) &&
+      (!activeSubcategory ||
+        getGalleryItemSubcategory(item, activeCategory === "alle" ? undefined : activeCategory) ===
+          activeSubcategory),
+  );
+  const visibleItems =
+    activeCategory === "alle" && !activeSubcategory
+      ? filteredItems
+      : sortGalleryItems(filteredItems);
+
+  const selectCategory = (category: GalleryCategoryId | "alle") => {
+    setActiveCategory(category);
+    setActiveSubcategory(null);
+  };
 
   return (
     <div className="w-full">
-      {/* Header */}
-      <section className="bg-primary py-4 md:py-6">
+      <section className="bg-primary py-6 sm:py-8 md:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-4xl text-white">Galerie</h1>
+          <p className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80 sm:text-sm">
+            Handgemacht aus Kaffeekapseln
+          </p>
+          <h1 className="text-2xl text-white sm:text-3xl md:text-4xl">Unsere Galerie</h1>
         </div>
       </section>
 
-      {/* Categories Grid */}
-      <section className="py-16 bg-white">
+      <section className="bg-white py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {categories.map((category, index) => (
+          <h2 className="mb-4 text-xl text-foreground sm:mb-6 sm:text-2xl md:text-3xl">
+            Direkt zu einem Thema
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+            {galleryCategories.map((category) => (
               <Link
                 key={category.id}
                 to={`/galerie/${category.id}`}
-                className="group"
-                style={{
-                  animation: `fadeIn 0.6s ease-out ${index * 0.1}s backwards`
-                }}
+                className="group overflow-hidden rounded-xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-500 hover:scale-105 hover:shadow-2xl">
-                  <div className="relative h-64 overflow-hidden">
+                <div className="relative h-24 overflow-hidden bg-muted sm:h-32 lg:h-40">
+                  {category.cover && (
                     <img
-                      src={category.image}
-                      alt={category.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      src={optimizedImageSource(category.cover)}
+                      alt=""
+                      style={
+                        category.coverRotation
+                          ? { transform: `rotate(${category.coverRotation}deg) scale(1.42)` }
+                          : undefined
+                      }
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent group-hover:from-black/80 transition-colors duration-500"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-6 transform group-hover:translate-y-[-4px] transition-transform duration-300">
-                      <h2 className="text-3xl text-white">
-                        {category.name}
-                      </h2>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-muted-foreground mb-4">
-                      {category.description}
-                    </p>
-                    <span className="inline-flex items-center justify-center w-10 h-10 bg-primary text-white rounded-full group-hover:bg-opacity-90 group-hover:scale-110 transition-all duration-300">
-                      <ArrowRight className="w-5 h-5" />
-                    </span>
-                  </div>
+                  )}
+                </div>
+                <div className="p-3 sm:p-4">
+                  <h3 className="text-sm text-foreground sm:text-lg">{category.name}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{category.description}</p>
+                  <span className="mt-2 block text-[10px] text-muted-foreground sm:mt-3 sm:text-xs">
+                    {galleryItems.filter((item) => isInGalleryCategory(item, category.id)).length}{" "}
+                    {galleryItems.filter((item) => isInGalleryCategory(item, category.id)).length === 1
+                      ? "Bild"
+                      : "Bilder"}
+                  </span>
                 </div>
               </Link>
             ))}
@@ -84,39 +105,83 @@ export function Gallery() {
         </div>
       </section>
 
-      {/* Preview Section */}
-      <section className="py-16 bg-muted">
+      <section className="bg-muted py-8 sm:py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl text-center mb-12 text-foreground">
-            Unsere Arbeiten im Detail
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { src: "/images/ArbeitimDetail (1).JPEG", alt: "Arbeit im Detail - 1" },
-              { src: "/images/ArbeitimDetail (2).JPEG", alt: "Arbeit im Detail - 2" },
-              { src: "/images/ArbeitimDetail (3).JPEG", alt: "Arbeit im Detail - 3" },
-              { src: "/images/ArbeitimDetail (4).JPEG", alt: "Arbeit im Detail - 4" },
-              { src: "/images/ArbeitimDetail (5).JPEG", alt: "Arbeit im Detail - 5" },
-              { src: "/images/ArbeitimDetail (6).JPEG", alt: "Arbeit im Detail - 6" },
-              { src: "/images/ArbeitimDetail (8).JPEG", alt: "Arbeit im Detail - 8" },
-              { src: "/images/ArbeitimDetail (9).JPEG", alt: "Arbeit im Detail - 9" },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="group relative aspect-square overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-500"
+          <div className="mb-5 sm:mb-7">
+            <h2 className="text-xl text-foreground sm:text-2xl md:text-3xl">Alle Arbeiten</h2>
+            <p className="mt-2 text-muted-foreground">
+              {visibleItems.length} {visibleItems.length === 1 ? "Bild" : "Bilder"} in der Auswahl
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Galerie nach Thema filtern">
+            <button
+              type="button"
+              aria-pressed={activeCategory === "alle"}
+              onClick={() => selectCategory("alle")}
+              className={`rounded-full border px-3 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
+                activeCategory === "alle"
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-white text-foreground hover:border-primary"
+              }`}
+            >
+              Alle
+            </button>
+            {galleryCategories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                aria-pressed={activeCategory === category.id}
+                onClick={() => selectCategory(category.id)}
+                className={`rounded-full border px-3 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
+                  activeCategory === category.id
+                    ? "border-primary bg-primary text-white"
+                    : "border-border bg-white text-foreground hover:border-primary"
+                }`}
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
-                  <p className="text-white p-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    {item.alt}
-                  </p>
-                </div>
-              </div>
+                {category.name}
+              </button>
             ))}
+          </div>
+
+          {activeCategory !== "alle" && subcategories.length > 1 && (
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Galerie nach Unterthema filtern">
+              {["Alle Unterthemen", ...subcategories].map((subcategory) => {
+                const isAll = subcategory === "Alle Unterthemen";
+                const selected = isAll ? !activeSubcategory : activeSubcategory === subcategory;
+                return (
+                  <button
+                    key={subcategory}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveSubcategory(isAll ? null : subcategory)}
+                    className={`rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-3 sm:text-sm ${
+                      selected
+                        ? "bg-foreground text-white"
+                        : "bg-white/70 text-foreground hover:bg-white"
+                    }`}
+                  >
+                    {subcategory}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="mt-6 sm:mt-8">
+            {visibleItems.length > 0 ? (
+              <GalleryGrid
+                items={visibleItems}
+                category={activeCategory === "alle" ? undefined : activeCategory}
+              />
+            ) : (
+              <div className="rounded-xl bg-white px-6 py-12 text-center">
+                <h3 className="text-xl text-foreground">Noch keine Bilder in diesem Thema</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Neue Schlüsselanhänger ergänzen wir, sobald passende Fotos vorliegen.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

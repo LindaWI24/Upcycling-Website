@@ -162,7 +162,7 @@ export function Layout() {
           <div className="border-t border-border mt-4 sm:mt-6 md:mt-8 pt-3 sm:pt-4 md:pt-6">
             <div className="flex flex-col md:flex-row justify-between items-center gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm text-muted-foreground text-center">
               <p className="text-xs sm:text-sm">
-                &copy; {new Date().getFullYear()} Upcycling. Alle Rechte vorbehalten.
+                &copy; Upcycling by Katja Holzheuer
               </p>
               <div className="flex gap-3 sm:gap-4">
                 <Link to="/impressum" className="hover:text-primary transition-colors text-xs sm:text-sm">

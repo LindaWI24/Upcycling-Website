@@ -24,31 +24,37 @@ export function Privacy() {
             <h2 className="text-2xl mb-4 text-foreground mt-8">2. Datenerfassung auf dieser Website</h2>
             <h3 className="text-xl mb-3 text-foreground">Welche Daten werden erfasst?</h3>
             <p className="text-muted-foreground mb-6">
-              Auf dieser Website werden Daten nur über das Kontaktformular erfasst. Diese umfassen:
+              Wenn Sie das Kontaktformular nutzen, wird eine E-Mail mit den von Ihnen eingegebenen
+              Angaben vorbereitet. Dazu gehören:
             </p>
             <ul className="list-disc list-inside text-muted-foreground mb-6 space-y-2">
               <li>Ihren Namen</li>
+              <li>Ihre Telefonnummer</li>
               <li>Ihre E-Mail-Adresse</li>
               <li>Ihre Nachricht</li>
             </ul>
 
             <h3 className="text-xl mb-3 text-foreground">Wofür werden diese Daten verwendet?</h3>
             <p className="text-muted-foreground mb-6">
-              Die über das Kontaktformular übermittelten Daten werden ausschließlich dazu verwendet,
-              um Ihre Anfrage zu bearbeiten und Sie zu beantworten. Die Daten werden nicht
-              gespeichert und nicht an Dritte weitergegeben.
+              Das Formular öffnet Ihr E-Mail-Programm. Die Website übermittelt und speichert die
+              eingegebenen Daten nicht selbst. Wenn Sie die vorbereitete E-Mail absenden, wird sie
+              über Ihren E-Mail-Anbieter an <strong>katja@holzheuer.info</strong> gesendet und
+              ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Für die Verarbeitung durch
+              Ihren E-Mail-Anbieter gilt dessen Datenschutzerklärung.
             </p>
 
             <h3 className="text-xl mb-3 text-foreground">Wie lange werden Daten gespeichert?</h3>
             <p className="text-muted-foreground mb-6">
-              Die durch das Kontaktformular erfassten Daten werden nach Beantwortung Ihrer Anfrage
-              gelöscht, sofern eine weitere Kommunikation nicht erforderlich ist.
+              Die Website speichert keine Formulardaten. Eine von Ihnen abgesendete E-Mail wird im
+              Postfach zur Bearbeitung Ihrer Anfrage aufbewahrt und anschließend gelöscht, sofern
+              keine gesetzlichen Aufbewahrungspflichten bestehen.
             </p>
 
             <h2 className="text-2xl mb-4 text-foreground mt-8">3. Cookies und Tracking</h2>
             <p className="text-muted-foreground mb-6">
-              Diese Website nutzt keine Cookies und kein Tracking. Es findet keine Erfassung von
-              technischen Daten oder Nutzerverhalten statt.
+              Diese Website setzt keine eigenen Cookies und keine Analyse- oder Tracking-Tools ein.
+              Technische Zugriffsdaten, die für das Hosting verarbeitet werden, sind in Abschnitt 7
+              beschrieben.
             </p>
 
             <h2 className="text-2xl mb-4 text-foreground mt-8">4. WhatsApp</h2>
@@ -93,10 +99,21 @@ export function Privacy() {
 
             <h2 className="text-2xl mb-4 text-foreground mt-8">7. Externes Hosting</h2>
             <p className="text-muted-foreground mb-6">
-              Diese Website wird gehostet von einem externen Anbieter. Die dabei anfallenden
-              technischen Zugriffsdaten (IP-Adressen, Browser-Informationen, etc.) werden von unserem
-              Hosting-Anbieter verarbeitet. Weitere Informationen finden Sie in der Datenschutzerklärung
-              des Hosting-Anbieters.
+              Diese Website wird bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin,
+              gehostet. Beim Aufruf der Website verarbeitet STRATO technische Zugriffsdaten, etwa
+              IP-Adresse, Browser- und Geräteinformationen sowie Angaben zu den angeforderten
+              Inhalten, um das Hosting bereitzustellen und den sicheren Betrieb zu unterstützen.
+              Weitere Informationen zur Datenverarbeitung finden Sie in den{" "}
+              <a
+                href="https://www.strato.de/datenschutz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-primary"
+              >
+                Datenschutzhinweisen von STRATO
+              </a>
+              . Die konkrete Speicherdauer richtet sich nach den Hostingbedingungen und der
+              Verarbeitung durch STRATO.
             </p>
 
             <h2 className="text-2xl mb-4 text-foreground mt-8">8. Änderungen dieser Datenschutzerklärung</h2>
@@ -106,7 +123,7 @@ export function Privacy() {
               Die aktuelle Fassung wird immer auf dieser Seite veröffentlicht.
             </p>
 
-            <h2 className="text-2xl mb-4 text-foreground mt-8">8. Kontakt zum Datenschutz</h2>
+            <h2 className="text-2xl mb-4 text-foreground mt-8">9. Kontakt zum Datenschutz</h2>
             <p className="text-muted-foreground mb-6">
               Bei Fragen zum Datenschutz kontaktieren Sie uns bitte unter:<br />
               <strong>katja@holzheuer.info</strong>
